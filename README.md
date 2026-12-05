@@ -1,5 +1,23 @@
 # Booking Service
 
+## Engineering overview (English)
+
+Technical assignment: an asynchronous booking REST API with PostgreSQL, SQLAlchemy, Alembic and TaskIQ/Redis. The repository includes API tests and a Docker Compose development stack. It is not intended as a ready-made production booking platform.
+
+**Review:** [booking service](app/services/booking.py), [background tasks](app/tasks/booking.py), [API tests](tests/test_bookings.py).
+
+```mermaid
+flowchart LR
+    Client --> API[FastAPI]
+    API --> Service[Booking service]
+    Service --> DB[(PostgreSQL)]
+    Service --> Queue[(Redis / TaskIQ)]
+    Queue --> Worker[TaskIQ worker]
+    Worker --> DB
+```
+
+---
+
 REST API-сервис для записи на встречи с асинхронной фоновой обработкой броней.
 
 ## Стек
